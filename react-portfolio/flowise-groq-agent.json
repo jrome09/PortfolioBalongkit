@@ -1,0 +1,79 @@
+{
+  "name": "Groq-Tool-Agent",
+  "nodes": [
+    {
+      "id": "groqChat",
+      "data": {
+        "name": "GroqChat",
+        "modelName": "llama-3.2-70b-versatile",
+        "temperature": 0.3,
+        "streaming": true,
+        "credential": "GROQ_API_KEY"
+      },
+      "type": "GroqChat",
+      "position": { "x": 0, "y": 0 }
+    },
+    {
+      "id": "bufferMemory",
+      "data": {
+        "name": "Buffer Window Memory",
+        "size": 20
+      },
+      "type": "BufferWindowMemory",
+      "position": { "x": -200, "y": 200 }
+    },
+    {
+      "id": "conversationChain",
+      "data": {
+        "name": "Conversation Chain",
+        "prompt": "You are a helpful portfolio assistant. Keep answers concise unless asked for detail."
+      },
+      "type": "ConversationChain",
+      "position": { "x": 260, "y": 0 }
+    },
+    {
+      "id": "toolAgent",
+      "data": {
+        "name": "Tool Agent",
+        "tools": []
+      },
+      "type": "ToolAgent",
+      "position": { "x": 560, "y": 40 }
+    }
+  ],
+  "edges": [
+    {
+      "source": "groqChat",
+      "sourceHandle": "output",
+      "target": "conversationChain",
+      "targetHandle": "llm"
+    },
+    {
+      "source": "bufferMemory",
+      "sourceHandle": "output",
+      "target": "conversationChain",
+      "targetHandle": "memory"
+    },
+    {
+      "source": "groqChat",
+      "sourceHandle": "output",
+      "target": "toolAgent",
+      "targetHandle": "toolCallingChatModel"
+    },
+    {
+      "source": "bufferMemory",
+      "sourceHandle": "output",
+      "target": "toolAgent",
+      "targetHandle": "memory"
+    },
+    {
+      "source": "conversationChain",
+      "sourceHandle": "output",
+      "target": "toolAgent",
+      "targetHandle": "input"
+    }
+  ],
+  "appliesTo": "chat",
+  "description": "Groq tool agent with shared buffer memory and conversation chain"
+}
+
